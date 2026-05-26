@@ -1,0 +1,21 @@
+# Allow CORS
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type"
+
+# Protect config
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protect SQL file
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# PHP settings
+php_value upload_max_filesize 5M
+php_value post_max_size 6M
+php_value max_execution_time 60

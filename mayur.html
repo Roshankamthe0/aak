@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आरोग्य अधिकारी – आयुष्यमान आरोग्य केंद्र</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#1a6b3a;--green-light:#e8f5ee;--green-mid:#2e8b57;
+  --saffron:#e07b2a;--saffron-light:#fef3e8;
+  --purple:#6b3fa0;--purple-light:#f0ebf8;
+  --bg:#f5f7f5;--card:#fff;--text:#1c2b1e;--muted:#6b7c6e;--border:#d0ddd2;--error:#c0392b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);color:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.header-inner{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo-circle{width:46px;height:46px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem}
+.header-text h1{font-family:'Tiro Devanagari Marathi',serif;font-size:1.1rem}
+.header-text p{font-size:.75rem;opacity:.8;font-style:italic;font-family:'Tiro Devanagari Marathi',serif}
+.header-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.header-badge{background:var(--saffron);color:white;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:20px}
+.back-link{color:rgba(255,255,255,.85);font-size:.75rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.3);transition:background .2s}
+.back-link:hover{background:rgba(255,255,255,.2)}
+main{max-width:960px;margin:0 auto;padding:28px 16px 80px}
+.search-card{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:28px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:24px;text-align:center}
+.search-card h2{font-family:'Tiro Devanagari Marathi',serif;font-size:1.3rem;color:var(--green);margin-bottom:6px}
+.search-card p{font-size:.84rem;color:var(--muted);margin-bottom:20px}
+.search-row{display:flex;gap:10px;max-width:500px;margin:0 auto}
+.search-input{flex:1;border:2px solid var(--border);border-radius:10px;padding:12px 16px;font-size:1rem;font-family:'DM Sans',sans-serif;transition:border-color .2s;font-weight:600;letter-spacing:1px}
+.search-input:focus{outline:none;border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(46,139,87,.12)}
+.search-btn{padding:12px 24px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green-mid));color:white;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.search-btn:hover{transform:translateY(-1px)}
+.profile-wrap{display:none}
+.profile-wrap.visible{display:block}
+.profile-header{background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);border-radius:14px;padding:24px;color:white;display:flex;align-items:center;gap:20px;margin-bottom:20px;box-shadow:0 4px 16px rgba(26,107,58,.3)}
+.profile-photo-wrap{position:relative;flex-shrink:0}
+.profile-photo{width:90px;height:90px;border-radius:50%;border:3px solid rgba(255,255,255,.5);object-fit:cover;background:#ccc;display:flex;align-items:center;justify-content:center;font-size:2.4rem;overflow:hidden}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.photo-upload-btn{position:absolute;bottom:0;right:0;width:28px;height:28px;background:var(--saffron);border:2px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem}
+.photo-upload-input{display:none}
+.profile-info{flex:1}
+.profile-info .m-chip{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:3px 12px;font-size:.75rem;font-weight:700;letter-spacing:1px;display:inline-block;margin-bottom:8px}
+.profile-info h2{font-family:'Tiro Devanagari Marathi',serif;font-size:1.4rem;margin-bottom:4px}
+.profile-info .profile-meta{font-size:.82rem;opacity:.85;display:flex;flex-wrap:wrap;gap:10px}
+.edit-toggle-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:white;padding:8px 18px;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;transition:background .2s;flex-shrink:0;align-self:flex-start}
+.edit-toggle-btn:hover{background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:4px;background:white;border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:18px;overflow-x:auto}
+.tab-btn{flex:1;padding:9px 14px;border:none;border-radius:7px;background:transparent;font-weight:600;font-size:.83rem;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;min-width:90px}
+.tab-btn.active{background:var(--green);color:white;box-shadow:0 2px 6px rgba(26,107,58,.3)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.section-card{background:var(--card);border-radius:12px;border:1px solid var(--border);margin-bottom:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.section-head{background:var(--green-light);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:9px}
+.section-head .icon{width:28px;height:28px;background:var(--green);border-radius:7px;display:flex;align-items:center;justify-content:center;color:white;font-size:.85rem;flex-shrink:0}
+.section-head h3{font-family:'Tiro Devanagari Marathi',serif;font-size:.93rem;color:var(--green)}
+.section-body{padding:16px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.info-item{padding:10px 12px;border-bottom:1px solid #f0f0f0}
+.info-item:nth-child(odd){background:#fafcfa}
+.info-item .label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.info-item .value{font-size:.9rem;font-weight:600;color:var(--text)}
+.badge-yes{display:inline-flex;align-items:center;gap:4px;background:var(--green-light);color:var(--green);border-radius:12px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.badge-no{display:inline-flex;align-items:center;gap:4px;background:#fdf0ef;color:#c0392b;border-radius:12px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.edit-mode{display:none}
+.editing .edit-mode{display:block}
+.editing .view-mode{display:none}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field-group{display:flex;flex-direction:column;gap:4px}
+.field-group.full{grid-column:1/-1}
+label.field-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+label.field-label .req{color:var(--saffron);margin-left:2px}
+input,select,textarea{border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.88rem;font-family:'DM Sans',sans-serif;color:var(--text);background:white;transition:border-color .2s;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(46,139,87,.1)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7c6e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.radio-group{display:flex;flex-wrap:wrap;gap:7px}
+.radio-pill{display:flex;align-items:center;gap:5px;padding:6px 12px;border:1.5px solid var(--border);border-radius:20px;cursor:pointer;font-size:.84rem;transition:all .2s}
+.radio-pill input{display:none}
+.radio-pill:has(input:checked){border-color:var(--green-mid);background:var(--green-light);color:var(--green);font-weight:700}
+.yn-group{display:flex;gap:7px}
+.yn-btn{flex:1;padding:8px;border:1.5px solid var(--border);border-radius:7px;background:white;cursor:pointer;font-size:.86rem;font-weight:600;transition:all .2s;text-align:center}
+.yn-btn.yes.active{border-color:var(--green-mid);background:var(--green-light);color:var(--green)}
+.yn-btn.no.active{border-color:#c0392b;background:#fdf0ef;color:#c0392b}
+.cond-panel{display:none;margin-top:10px;padding:12px;border-radius:8px}
+.cond-panel.visible{display:block}
+.cond-panel.green-bg{background:var(--green-light);border:1px solid #b8d8c4}
+.cond-panel.orange-bg{background:var(--saffron-light);border:1px solid #f0c090}
+.cond-panel.purple-bg{background:var(--purple-light);border:1px solid #c8aae8}
+.pregnancy-banner{display:none;background:linear-gradient(135deg,#f8e8f8,#ede0f8);border:1.5px solid #c8aae8;border-radius:10px;padding:13px 15px;margin-top:12px}
+.pregnancy-banner.visible{display:block}
+.pregnancy-banner h4{color:var(--purple);font-size:.86rem;font-weight:700;margin-bottom:10px}
+.member-tab-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.member-tab-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f0f6f2;cursor:pointer}
+.member-tab-head h4{font-weight:700;font-size:.9rem;color:var(--green)}
+.member-tab-head .mem-meta{font-size:.78rem;color:var(--muted)}
+.member-tab-body{padding:14px;display:none}
+.member-tab-card.open .member-tab-body{display:block}
+.health-divider{margin:12px 0 8px;padding-top:12px;border-top:1px dashed var(--border);font-size:.76rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.05em}
+.photo-capture-bar{display:none;background:white;border-top:2px solid var(--green-light);padding:14px 20px;z-index:49}
+.photo-capture-bar.visible{display:block}
+.photo-capture-title{font-family:'Tiro Devanagari Marathi',serif;font-size:.92rem;color:var(--green);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.capture-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.btn-camera{padding:9px 18px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--saffron),#c86a1a);color:white;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.btn-gallery{padding:9px 18px;border:2px solid var(--green-mid);border-radius:8px;background:white;color:var(--green);font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.extra-photos-grid{display:flex;flex-wrap:wrap;gap:8px}
+.extra-photo-thumb{position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid var(--border);flex-shrink:0}
+.extra-photo-thumb img{width:100%;height:100%;object-fit:cover}
+.extra-photo-remove{position:absolute;top:2px;right:2px;width:18px;height:18px;background:rgba(192,57,43,.85);border:none;border-radius:50%;color:white;font-size:.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;line-height:1}
+.extra-photos-count{font-size:.75rem;color:var(--muted);margin-bottom:6px}
+
+.bottom-sticky-stack{position:sticky;bottom:0;left:0;right:0;z-index:50;box-shadow:0 -4px 12px rgba(0,0,0,.08)}
+.save-bar.visible{display:flex}
+.btn-cancel{padding:10px 22px;border:1.5px solid var(--border);border-radius:8px;background:white;color:var(--muted);font-weight:700;cursor:pointer;font-size:.9rem}
+.btn-save{padding:10px 30px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--green-mid));color:white;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;box-shadow:0 3px 10px rgba(26,107,58,.3)}
+.btn-save:disabled{opacity:.6;cursor:not-allowed}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#1c2b1e;color:white;padding:11px 22px;border-radius:10px;font-size:.86rem;font-weight:600;z-index:999;display:none;box-shadow:0 4px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.error{background:#5a1010}
+.toast.success{background:#1a5c30}
+.toast.show{display:block;animation:su .3s ease}
+@keyframes su{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.error-card{background:#fdf0ef;border:1px solid #e8b0aa;border-radius:12px;padding:28px;text-align:center;color:#c0392b}
+.error-card .err-icon{font-size:2rem;margin-bottom:10px}
+@media(max-width:600px){.search-row{flex-direction:column}.profile-header{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo-circle">🔍</div>
+    <div class="header-text">
+      <h1>आरोग्य अधिकारी – माहिती शोधा व संपादित करा</h1>
+      <p>आयुष्यमान आरोग्य केंद्र</p>
+    </div>
+    <div class="header-right">
+      <a href="citizen_registration.html" class="back-link">← नोंदणी</a>
+      <span class="header-badge">आरोग्य अधिकारी</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="search-card">
+    <h2>🔍 M नंबर द्वारे शोधा</h2>
+    <p>कुटुंबाचा M नंबर टाका (उदा. M-KD-0001)</p>
+    <div class="search-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="M-KD-0001" onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="search-btn" onclick="doSearch()">🔍 शोधा</button>
+    </div>
+  </div>
+  <div id="errorCard" style="display:none">
+    <div class="error-card"><div class="err-icon">😞</div><h3>M नंबर सापडला नाही</h3>
+      <p style="font-size:.84rem;margin-top:6px" id="errMsg"></p></div>
+  </div>
+  <div class="profile-wrap" id="profileWrap">
+    <div class="profile-header">
+      <div class="profile-photo-wrap">
+        <div class="profile-photo" id="profilePhotoEl">👤</div>
+        <label class="photo-upload-btn" title="फोटो बदला" for="photoInput">📷</label>
+        <input type="file" class="photo-upload-input" id="photoInput" accept="image/jpeg,image/png,image/webp" onchange="uploadPhoto(this)">
+      </div>
+      <div class="profile-info">
+        <div class="m-chip" id="pMNumber">—</div>
+        <h2 id="pHeadName">—</h2>
+        <div class="profile-meta">
+          <span>📍 <span id="pVillage">—</span></span>
+          <span>👨‍👩‍👧 <span id="pMemberCount">—</span> सदस्य</span>
+          <span>📞 <span id="pMobile">—</span></span>
+        </div>
+      </div>
+      <button class="edit-toggle-btn" id="editToggleBtn" onclick="toggleEdit()">✏️ संपादित करा</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('tabBasic',this)">👤 मूलभूत</button>
+      <button class="tab-btn" onclick="showTab('tabHealth',this)">🏥 आरोग्य</button>
+      <button class="tab-btn" onclick="showTab('tabMembers',this)">👨‍👩‍👧‍👦 सदस्य</button>
+    </div>
+    <!-- TAB: BASIC -->
+    <div class="tab-panel active" id="tabBasic">
+      <div class="view-mode">
+        <div class="section-card">
+          <div class="section-head"><div class="icon">🏠</div><h3>कुटुंब माहिती</h3></div>
+          <div class="section-body">
+            <div class="info-grid">
+              <div class="info-item"><div class="label">गाव</div><div class="value" id="v_village">—</div></div>
+              <div class="info-item"><div class="label">वस्ती</div><div class="value" id="v_vasti">—</div></div>
+              <div class="info-item"><div class="label">कुटुंब प्रकार</div><div class="value" id="v_familyType">—</div></div>
+              <div class="info-item"><div class="label">एकूण सदस्य</div><div class="value" id="v_memberCount">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><div class="icon">👤</div><h3>कुटुंब प्रमुख</h3></div>
+          <div class="section-body">
+            <div class="info-grid">
+              <div class="info-item"><div class="label">नाव</div><div class="value" id="v_headName">—</div></div>
+              <div class="info-item"><div class="label">लिंग</div><div class="value" id="v_headGender">—</div></div>
+              <div class="info-item"><div class="label">जन्म दिनांक</div><div class="value" id="v_headDOB">—</div></div>
+              <div class="info-item"><div class="label">मोबाईल</div><div class="value" id="v_headMobile">—</div></div>
+              <div class="info-item"><div class="label">विवाह</div><div class="value" id="v_marriedStatus">—</div></div>
+              <div class="info-item"><div class="label">व्यवसाय</div><div class="value" id="v_occupation">—</div></div>
+              <div class="info-item"><div class="label">शिक्षण</div><div class="value" id="v_education">—</div></div>
+              <div class="info-item"><div class="label">आधार</div><div class="value" id="v_hasAadhar">—</div></div>
+              <div class="info-item"><div class="label">आयुष्यमान</div><div class="value" id="v_hasAyushman">—</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Saved extra photos -->
+        <div class="section-card" id="savedPhotosCard" style="display:none">
+          <div class="section-head"><div class="icon">📸</div><h3>अतिरिक्त फोटो</h3></div>
+          <div class="section-body">
+            <div id="savedPhotosGrid" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="edit-mode">
+        <div class="section-card">
+          <div class="section-head"><div class="icon">🏠</div><h3>कुटुंब माहिती संपादित करा</h3></div>
+          <div class="section-body">
+            <div class="field-grid">
+              <div class="field-group"><label class="field-label">गाव</label>
+                <select id="e_village"><option>खडकी</option><option>थोरादळे</option><option>पुणे</option><option>नाशिक</option><option>कोल्हापूर</option></select></div>
+              <div class="field-group"><label class="field-label">वस्ती</label>
+                <select id="e_vasti"><option>गावठाण</option><option>अमरवस्ती</option><option>दिगदवस्ती</option><option>पांढरीवस्ती</option><option>गणेशवाडी</option></select></div>
+              <div class="field-group"><label class="field-label">कुटुंब प्रकार</label>
+                <select id="e_familyType"><option>सामान्य नागरिक</option><option>सरकारी कर्मचारी</option><option>दुकानदार</option><option>शेतकरी</option><option>इतर</option></select></div>
+              <div class="field-group"><label class="field-label">एकूण सदस्य</label>
+                <input type="number" id="e_memberCount" min="1" max="20"></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><div class="icon">👤</div><h3>कुटुंब प्रमुख माहिती</h3></div>
+          <div class="section-body">
+            <div class="field-grid">
+              <div class="field-group full"><label class="field-label">पूर्ण नाव</label><input type="text" id="e_headName"></div>
+              <div class="field-group"><label class="field-label">लिंग</label>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="e_headGender" value="पुरुष" onchange="checkEditPregnancy()"> पुरुष</label>
+                  <label class="radio-pill"><input type="radio" name="e_headGender" value="स्त्री" onchange="checkEditPregnancy()"> स्त्री</label>
+                  <label class="radio-pill"><input type="radio" name="e_headGender" value="इतर" onchange="checkEditPregnancy()"> इतर</label>
+                </div></div>
+              <div class="field-group"><label class="field-label">जन्म दिनांक</label><input type="date" id="e_headDOB"></div>
+              <div class="field-group"><label class="field-label">मोबाईल</label><input type="tel" id="e_headMobile" maxlength="10"></div>
+              <div class="field-group"><label class="field-label">विवाह</label>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="e_headMarried" value="विवाहित" onchange="checkEditPregnancy()"> विवाहित</label>
+                  <label class="radio-pill"><input type="radio" name="e_headMarried" value="अविवाहित" onchange="checkEditPregnancy()"> अविवाहित</label>
+                  <label class="radio-pill"><input type="radio" name="e_headMarried" value="विधवा/विधुर" onchange="checkEditPregnancy()"> विधवा/विधुर</label>
+                </div></div>
+              <div class="field-group"><label class="field-label">व्यवसाय</label>
+                <select id="e_occupation"><option value="">-- निवडा --</option><option>शेती</option><option>व्यापार</option>
+                  <option>नोकरी (सरकारी)</option><option>नोकरी (खाजगी)</option><option>मजुरी</option><option>गृहिणी</option><option>इतर</option></select></div>
+              <div class="field-group"><label class="field-label">शैक्षणिक पात्रता</label>
+                <select id="e_education"><option value="">-- निवडा --</option><option>निरक्षर</option>
+                  <option>प्राथमिक (१ ते ७)</option><option>माध्यमिक (८ ते १०)</option>
+                  <option>उच्च माध्यमिक (११-१२)</option><option>पदवी</option><option>पदव्युत्तर</option></select></div>
+              <div class="field-group full"><label class="field-label">आधार नंबर</label><input type="text" id="e_aadharNumber" maxlength="14"></div>
+              <div class="field-group full"><label class="field-label">आयुष्यमान कार्ड ID</label><input type="text" id="e_ayushmanId"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: HEALTH -->
+    <div class="tab-panel" id="tabHealth">
+      <div class="view-mode">
+        <div class="section-card">
+          <div class="section-head"><div class="icon">🏥</div><h3>कुटुंब प्रमुख आरोग्य माहिती</h3></div>
+          <div class="section-body">
+            <div class="info-grid">
+              <div class="info-item"><div class="label">आजार</div><div class="value" id="v_hasIllness">—</div></div>
+              <div class="info-item"><div class="label">आजार वर्णन</div><div class="value" id="v_illnessDesc">—</div></div>
+              <div class="info-item"><div class="label">उपचार</div><div class="value" id="v_illnessTreatment">—</div></div>
+              <div class="info-item"><div class="label">ऑपरेशन</div><div class="value" id="v_hasOperation">—</div></div>
+              <div class="info-item"><div class="label">ऑपरेशन माहिती</div><div class="value" id="v_operationDesc">—</div></div>
+              <div class="info-item"><div class="label">गर्भवती</div><div class="value" id="v_isPregnant">—</div></div>
+              <div class="info-item"><div class="label">मासिक पाळी</div><div class="value" id="v_menstrualRegular">—</div></div>
+              <div class="info-item"><div class="label">पुढील भेट</div><div class="value" id="v_nextVisit">—</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="edit-mode">
+        <div class="section-card">
+          <div class="section-head"><div class="icon">🏥</div><h3>आरोग्य माहिती संपादित करा</h3></div>
+          <div class="section-body">
+            <div class="field-grid">
+              <div class="field-group full"><label class="field-label">आजार आहे का?</label>
+                <div class="yn-group">
+                  <button type="button" class="yn-btn yes" onclick="toggleEditYN('eIll','yes',this)">होय</button>
+                  <button type="button" class="yn-btn no" onclick="toggleEditYN('eIll','no',this)">नाही</button>
+                </div>
+                <div class="cond-panel orange-bg" id="eIll-yes">
+                  <div class="field-grid">
+                    <div class="field-group full"><label class="field-label">आजार वर्णन</label><input type="text" id="e_illnessDesc"></div>
+                    <div class="field-group"><label class="field-label">उपचार कुठे?</label>
+                      <select id="e_illnessTreatment"><option value="">-- निवडा --</option><option>सरकारी रुग्णालय</option>
+                        <option>खाजगी रुग्णालय</option><option>Palliative care</option><option>घरी</option></select></div>
+                  </div>
+                </div></div>
+              <div class="field-group full"><label class="field-label">ऑपरेशन झाले का?</label>
+                <div class="yn-group">
+                  <button type="button" class="yn-btn yes" onclick="toggleEditYN('eOp','yes',this)">होय</button>
+                  <button type="button" class="yn-btn no" onclick="toggleEditYN('eOp','no',this)">नाही</button>
+                </div>
+                <div class="cond-panel orange-bg" id="eOp-yes">
+                  <div class="field-group"><label class="field-label">ऑपरेशन माहिती</label><input type="text" id="e_operationDesc"></div>
+                </div></div>
+            </div>
+            <div class="pregnancy-banner" id="editPregnancyBanner">
+              <h4>🤰 गर्भधारणा माहिती</h4>
+              <div class="field-grid">
+                <div class="field-group"><label class="field-label">सध्या गर्भवती?</label>
+                  <div class="yn-group">
+                    <button type="button" class="yn-btn yes" onclick="toggleEditYN('ePreg','yes',this)">होय</button>
+                    <button type="button" class="yn-btn no" onclick="toggleEditYN('ePreg','no',this)">नाही</button>
+                  </div>
+                  <div class="cond-panel purple-bg" id="ePreg-yes">
+                    <div class="field-group"><label class="field-label">गर्भधारणेचे महिने</label>
+                      <input type="number" id="e_pregnancyMonths" min="1" max="9"></div>
+                  </div></div>
+                <div class="field-group"><label class="field-label">मासिक पाळी नियमित?</label>
+                  <div class="radio-group">
+                    <label class="radio-pill"><input type="radio" name="e_menstrual" value="होय"> होय</label>
+                    <label class="radio-pill"><input type="radio" name="e_menstrual" value="नाही"> नाही</label>
+                  </div></div>
+                <div class="field-group"><label class="field-label">पुढील भेट</label>
+                  <input type="date" id="e_nextVisit"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- TAB: MEMBERS -->
+    <div class="tab-panel" id="tabMembers">
+      <div id="membersList"></div>
+      <div class="edit-mode">
+        <button onclick="addNewMemberRow()" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px dashed var(--green-mid);border-radius:10px;background:transparent;color:var(--green-mid);font-weight:700;font-size:.88rem;cursor:pointer;width:100%;justify-content:center;margin-top:10px">
+          + नवीन सदस्य जोडा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo capture section – shown inside scrollable content when editing -->
+  <div id="photoCaptureBar" style="display:none;background:white;border:2px solid var(--green-light);border-radius:14px;padding:20px;margin-top:16px;margin-bottom:80px">
+    <div style="font-family:'Tiro Devanagari Marathi',serif;font-size:1rem;color:var(--green);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px">📸 अतिरिक्त फोटो काढा / जोडा</div>
+    <div id="extraPhotosCount" style="font-size:.78rem;color:var(--muted);margin-bottom:8px">अद्याप कोणताही फोटो नाही</div>
+    <div id="extraPhotosGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="document.getElementById('cameraInput').click()" style="padding:10px 20px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--saffron),#c86a1a);color:white;font-weight:700;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:7px">📷 कॅमेरा उघडा</button>
+      <button onclick="document.getElementById('galleryInput').click()" style="padding:10px 20px;border:2px solid var(--green-mid);border-radius:8px;background:white;color:var(--green);font-weight:700;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:7px">🖼️ गॅलरीतून निवडा</button>
+    </div>
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" multiple style="display:none" onchange="handleExtraPhotos(this)">
+    <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" onchange="handleExtraPhotos(this)">
+  </div>
+</main>
+<div class="save-bar" id="saveBar">
+  <button class="btn-cancel" onclick="cancelEdit()">रद्द करा</button>
+  <button class="btn-save" id="saveBtn" onclick="saveChanges()">💾 बदल जतन करा</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API_GET   = 'get_data.php';
+const API_SAVE  = 'save.php';
+const API_PHOTO = 'upload_photo.php';
+
+let currentData = null;
+let isEditing   = false;
+let editYN      = {};
+let extraPhotos = []; // array of {file, dataUrl}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const m = params.get('m');
+  if (m) { document.getElementById('searchInput').value = m; doSearch(); }
+});
+
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 4000);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+async function doSearch() {
+  const mn = document.getElementById('searchInput').value.trim();
+  if (!mn) { showToast('M नंबर टाका', 'error'); return; }
+  document.getElementById('errorCard').style.display = 'none';
+  document.getElementById('profileWrap').classList.remove('visible');
+  try {
+    const res = await fetch(API_GET + '?m=' + encodeURIComponent(mn));
+    const result = await res.json();
+    if (result.success) { currentData = result.data; renderProfile(result.data); }
+    else { document.getElementById('errMsg').textContent = result.error || 'सापडला नाही'; document.getElementById('errorCard').style.display = 'block'; }
+  } catch(e) { showToast('❌ Server शी connection नाही', 'error'); }
+}
+
+function renderProfile(d) {
+  document.getElementById('pMNumber').textContent = d.mNumber;
+  document.getElementById('pHeadName').textContent = d.headName || '—';
+  document.getElementById('pVillage').textContent = (d.village||'') + ' / ' + (d.vasti||'');
+  document.getElementById('pMemberCount').textContent = d.memberCount || '—';
+  document.getElementById('pMobile').textContent = d.headMobile || '—';
+  const photoEl = document.getElementById('profilePhotoEl');
+  photoEl.innerHTML = d.photoPath ? `<img src="${d.photoPath}" alt="फोटो">` : '👤';
+  setV('v_village',d.village); setV('v_vasti',d.vasti); setV('v_familyType',d.familyType); setV('v_memberCount',d.memberCount);
+  setV('v_headName',d.headName); setV('v_headGender',d.headGender); setV('v_headDOB',d.headDOB); setV('v_headMobile',d.headMobile);
+  setV('v_marriedStatus',d.marriedStatus); setV('v_occupation',d.occupation); setV('v_education',d.education);
+  setB('v_hasAadhar',d.hasAadhar,d.aadharNumber); setB('v_hasAyushman',d.hasAyushman,d.ayushmanId);
+  setB('v_hasIllness',d.hasIllness,d.illnessDesc); setV('v_illnessDesc',d.illnessDesc);
+  setV('v_illnessTreatment',d.illnessTreatment); setB('v_hasOperation',d.hasOperation,d.operationDesc);
+  setV('v_operationDesc',d.operationDesc); setB('v_isPregnant',d.isPregnant);
+  setV('v_menstrualRegular',d.menstrualRegular); setV('v_nextVisit',d.nextVisit);
+  renderMembers(d.members||[]);
+  renderSavedExtraPhotos(d.extraPhotos||[]);
+  document.getElementById('profileWrap').classList.add('visible');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setV(id, val) { const el=document.getElementById(id); if(el) el.textContent=val||'—'; }
+function setB(id, bool, extra='') {
+  const el=document.getElementById(id); if(!el) return;
+  el.innerHTML = bool ? `<span class="badge-yes">✅ आहे${extra?' – '+extra:''}</span>` : `<span class="badge-no">❌ नाही</span>`;
+}
+
+function renderSavedExtraPhotos(photos) {
+  const card = document.getElementById('savedPhotosCard');
+  const grid = document.getElementById('savedPhotosGrid');
+  if (!photos || !photos.length) { card.style.display='none'; return; }
+  card.style.display='block';
+  grid.innerHTML = photos.map(p => `
+    <div style="position:relative;cursor:pointer" onclick="window.open('${p}','_blank')">
+      <img src="${p}" alt="फोटो" style="width:80px;height:80px;object-fit:cover;border-radius:10px;border:2px solid var(--border)">
+      <div style="position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,.45);color:white;font-size:9px;padding:2px 5px;border-radius:4px">🔍</div>
+    </div>`).join('');
+}
+
+function renderMembers(members) {
+  const list = document.getElementById('membersList');
+  if (!members.length) { list.innerHTML='<p style="color:var(--muted);font-size:.84rem;padding:14px">इतर सदस्य नोंदवलेले नाहीत.</p>'; return; }
+  list.innerHTML = members.map((m,idx) => `
+    <div class="member-tab-card" id="memCard${idx}">
+      <div class="member-tab-head" onclick="this.parentElement.classList.toggle('open')">
+        <div><h4>${m.name||'सदस्य '+(idx+1)}</h4>
+          <div class="mem-meta">${m.relation||''} ${m.gender?'| '+m.gender:''} ${m.dob?'| '+m.dob:''}</div></div>
+        <span style="color:var(--muted);font-size:.8rem">▼</span>
+      </div>
+      <div class="member-tab-body">
+        <div class="view-mode">
+          <div class="info-grid">
+            <div class="info-item"><div class="label">नाव</div><div class="value">${m.name||'—'}</div></div>
+            <div class="info-item"><div class="label">नाते</div><div class="value">${m.relation||'—'}</div></div>
+            <div class="info-item"><div class="label">लिंग</div><div class="value">${m.gender||'—'}</div></div>
+            <div class="info-item"><div class="label">जन्म दिनांक</div><div class="value">${m.dob||'—'}</div></div>
+            <div class="info-item"><div class="label">आधार</div><div class="value">${m.aadhar||'—'}</div></div>
+            <div class="info-item"><div class="label">व्यवसाय</div><div class="value">${m.occupation||'—'}</div></div>
+            <div class="info-item"><div class="label">शिक्षण</div><div class="value">${m.education||'—'}</div></div>
+            <div class="info-item"><div class="label">विवाह</div><div class="value">${m.married||'—'}</div></div>
+            <div class="info-item"><div class="label">आजार</div><div class="value">${m.hasIllness?'⚠️ '+m.illnessDesc:'—'}</div></div>
+            <div class="info-item"><div class="label">ऑपरेशन</div><div class="value">${m.hasOperation?'✅ '+m.operationDesc:'—'}</div></div>
+            ${m.isPregnant?`<div class="info-item"><div class="label">गर्भधारणा</div><div class="value">🤰 ${m.pregnancyMonths||''} महिने</div></div>`:''}
+          </div>
+        </div>
+        <div class="edit-mode" style="display:none">
+          <div class="field-grid">
+            <div class="field-group full"><label class="field-label">नाव</label><input type="text" id="em${idx}_name" value="${m.name||''}"></div>
+            <div class="field-group"><label class="field-label">नाते</label><select id="em${idx}_rel">${relOptions(m.relation)}</select></div>
+            <div class="field-group"><label class="field-label">लिंग</label><select id="em${idx}_gender" onchange="checkMemberEditPreg(${idx})">${genderOptions(m.gender)}</select></div>
+            <div class="field-group"><label class="field-label">जन्म दिनांक</label><input type="date" id="em${idx}_dob" value="${m.dob||''}"></div>
+            <div class="field-group"><label class="field-label">आधार</label><input type="text" id="em${idx}_aadhar" value="${m.aadhar||''}" maxlength="14"></div>
+            <div class="field-group"><label class="field-label">व्यवसाय</label><select id="em${idx}_occ">${occOptions(m.occupation)}</select></div>
+            <div class="field-group"><label class="field-label">शिक्षण</label><select id="em${idx}_edu">${eduOptions(m.education)}</select></div>
+            <div class="field-group"><label class="field-label">विवाह</label><select id="em${idx}_married" onchange="checkMemberEditPreg(${idx})">${marriedOptions(m.married)}</select></div>
+            <div class="field-group full"><label class="field-label">आजार</label><input type="text" id="em${idx}_illDesc" value="${m.illnessDesc||''}" placeholder="रिकामे = नाही"></div>
+            <div class="field-group full"><label class="field-label">ऑपरेशन माहिती</label><input type="text" id="em${idx}_opDesc" value="${m.operationDesc||''}" placeholder="रिकामे = नाही"></div>
+          </div>
+          <div class="pregnancy-banner" id="memEditPreg${idx}" ${(m.gender==='स्त्री'&&m.married==='विवाहित')?'style="display:block"':''}>
+            <h4>🤰 गर्भधारणा माहिती</h4>
+            <div class="field-grid">
+              <div class="field-group"><label class="field-label">महिने (० = नाही)</label>
+                <input type="number" id="em${idx}_pregMonths" value="${m.pregnancyMonths||0}" min="0" max="9"></div>
+              <div class="field-group"><label class="field-label">मासिक पाळी नियमित?</label>
+                <div class="radio-group">
+                  <label class="radio-pill"><input type="radio" name="em${idx}Menstrual" value="होय" ${m.menstrualRegular==='होय'?'checked':''}> होय</label>
+                  <label class="radio-pill"><input type="radio" name="em${idx}Menstrual" value="नाही" ${m.menstrualRegular==='नाही'?'checked':''}> नाही</label>
+                </div></div>
+              <div class="field-group"><label class="field-label">पुढील भेट</label>
+                <input type="date" id="em${idx}_nextVisit" value="${m.nextVisit||''}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function relOptions(sel){return['-- निवडा --','पत्नी / पती','मुलगा','मुलगी','आई','वडील','भाऊ','बहीण','इतर'].map(o=>`<option ${o===sel?'selected':''}>${o}</option>`).join('')}
+function genderOptions(sel){return['-- निवडा --','पुरुष','स्त्री','इतर'].map(o=>`<option ${o===sel?'selected':''}>${o}</option>`).join('')}
+function occOptions(sel){return['-- निवडा --','शेती','व्यापार','नोकरी (सरकारी)','नोकरी (खाजगी)','मजुरी','विद्यार्थी','गृहिणी','इतर'].map(o=>`<option ${o===sel?'selected':''}>${o}</option>`).join('')}
+function eduOptions(sel){return['-- निवडा --','निरक्षर','प्राथमिक (१ ते ७)','माध्यमिक (८ ते १०)','उच्च माध्यमिक (११-१२)','पदवी','पदव्युत्तर'].map(o=>`<option ${o===sel?'selected':''}>${o}</option>`).join('')}
+function marriedOptions(sel){return['-- निवडा --','विवाहित','अविवाहित','विधवा/विधुर'].map(o=>`<option ${o===sel?'selected':''}>${o}</option>`).join('')}
+
+function toggleEdit() {
+  isEditing = !isEditing;
+  document.getElementById('profileWrap').classList.toggle('editing', isEditing);
+  document.getElementById('editToggleBtn').textContent = isEditing ? '👁️ पहा' : '✏️ संपादित करा';
+  document.getElementById('saveBar').classList.toggle('visible', isEditing);
+  document.getElementById('photoCaptureBar').style.display = isEditing ? 'block' : 'none';
+  document.querySelectorAll('.member-tab-body .edit-mode').forEach(el => el.style.display = isEditing?'block':'none');
+  document.querySelectorAll('.member-tab-body .view-mode').forEach(el => el.style.display = isEditing?'none':'block');
+  if (isEditing && currentData) populateEditFields(currentData);
+}
+
+function populateEditFields(d) {
+  setField('e_village',d.village); setField('e_vasti',d.vasti); setField('e_familyType',d.familyType);
+  setField('e_memberCount',d.memberCount); setField('e_headName',d.headName); setField('e_headDOB',d.headDOB);
+  setField('e_headMobile',d.headMobile); setField('e_occupation',d.occupation); setField('e_education',d.education);
+  setField('e_aadharNumber',d.aadharNumber); setField('e_ayushmanId',d.ayushmanId);
+  setRadio('e_headGender',d.headGender); setRadio('e_headMarried',d.marriedStatus);
+  setEditYN('eIll',d.hasIllness); setField('e_illnessDesc',d.illnessDesc); setField('e_illnessTreatment',d.illnessTreatment);
+  setEditYN('eOp',d.hasOperation); setField('e_operationDesc',d.operationDesc);
+  setEditYN('ePreg',d.isPregnant); setField('e_pregnancyMonths',d.pregnancyMonths);
+  setRadio('e_menstrual',d.menstrualRegular); setField('e_nextVisit',d.nextVisit);
+  checkEditPregnancy();
+}
+
+function setField(id, val) { const el=document.getElementById(id); if(el) el.value=val||''; }
+function setRadio(name, val) { document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{if(r.value===val)r.checked=true;}); }
+function setEditYN(key, bool) {
+  editYN[key] = bool ? 'yes' : 'no';
+  const yp=document.getElementById(key+'-yes'), np=document.getElementById(key+'-no');
+  if(yp) yp.classList.toggle('visible', bool);
+  if(np) np.classList.toggle('visible', !bool);
+}
+
+function toggleEditYN(key, val, btnEl) {
+  editYN[key] = val;
+  btnEl.parentElement.querySelectorAll('.yn-btn').forEach(b => {
+    b.classList.remove('active');
+    if((b.classList.contains('yes')&&val==='yes')||(b.classList.contains('no')&&val==='no')) b.classList.add('active');
+  });
+  const yp=document.getElementById(key+'-yes'), np=document.getElementById(key+'-no');
+  if(yp) yp.classList.toggle('visible', val==='yes');
+  if(np) np.classList.toggle('visible', val==='no');
+}
+
+function checkEditPregnancy() {
+  const gender  = (document.querySelector('input[name=e_headGender]:checked')||{}).value||'';
+  const married = (document.querySelector('input[name=e_headMarried]:checked')||{}).value||'';
+  document.getElementById('editPregnancyBanner').classList.toggle('visible', gender==='स्त्री'&&married==='विवाहित');
+}
+
+function checkMemberEditPreg(idx) {
+  const g=(document.getElementById('em'+idx+'_gender')||{}).value||'';
+  const m=(document.getElementById('em'+idx+'_married')||{}).value||'';
+  const banner=document.getElementById('memEditPreg'+idx);
+  if(banner) banner.style.display=(g==='स्त्री'&&m==='विवाहित')?'block':'none';
+}
+
+function cancelEdit() {
+  isEditing=false;
+  document.getElementById('profileWrap').classList.remove('editing');
+  document.getElementById('editToggleBtn').textContent='✏️ संपादित करा';
+  document.getElementById('saveBar').classList.remove('visible');
+  document.getElementById('photoCaptureBar').style.display = 'none';
+  extraPhotos = [];
+  renderExtraPhotos();
+  document.querySelectorAll('.member-tab-body .edit-mode').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.member-tab-body .view-mode').forEach(el=>el.style.display='block');
+}
+
+function collectEditMembers() {
+  const members=[];
+  document.querySelectorAll('[id^="memCard"]').forEach((card,idx) => {
+    const illDesc=(document.getElementById('em'+idx+'_illDesc')||{}).value||'';
+    const opDesc =(document.getElementById('em'+idx+'_opDesc')||{}).value||'';
+    const pregMonths=parseInt((document.getElementById('em'+idx+'_pregMonths')||{}).value||0);
+    members.push({
+      name:      (document.getElementById('em'+idx+'_name')||{}).value||'',
+      relation:  (document.getElementById('em'+idx+'_rel')||{}).value||'',
+      gender:    (document.getElementById('em'+idx+'_gender')||{}).value||'',
+      dob:       (document.getElementById('em'+idx+'_dob')||{}).value||'',
+      aadhar:    (document.getElementById('em'+idx+'_aadhar')||{}).value||'',
+      married:   (document.getElementById('em'+idx+'_married')||{}).value||'',
+      occupation:(document.getElementById('em'+idx+'_occ')||{}).value||'',
+      education: (document.getElementById('em'+idx+'_edu')||{}).value||'',
+      hasIllness:illDesc.trim()!=='', illnessDesc:illDesc,
+      hasOperation:opDesc.trim()!=='', operationDesc:opDesc,
+      isPregnant:pregMonths>0, pregnancyMonths:pregMonths,
+      menstrualRegular:(document.querySelector(`input[name=em${idx}Menstrual]:checked`)||{}).value||'',
+      nextVisit:(document.getElementById('em'+idx+'_nextVisit')||{}).value||'',
+    });
+  });
+  return members;
+}
+
+async function saveChanges() {
+  const btn=document.getElementById('saveBtn');
+  btn.disabled=true; btn.textContent='⏳ जतन होत आहे...';
+  const payload = {
+    isUpdate:true, mNumber:currentData.mNumber,
+    village:(document.getElementById('e_village')||{}).value||currentData.village,
+    vasti:(document.getElementById('e_vasti')||{}).value||currentData.vasti,
+    familyType:(document.getElementById('e_familyType')||{}).value||currentData.familyType,
+    memberCount:(document.getElementById('e_memberCount')||{}).value||currentData.memberCount,
+    headName:(document.getElementById('e_headName')||{}).value||'',
+    headGender:(document.querySelector('input[name=e_headGender]:checked')||{}).value||currentData.headGender,
+    headDOB:(document.getElementById('e_headDOB')||{}).value||'',
+    headMobile:(document.getElementById('e_headMobile')||{}).value||'',
+    marriedStatus:(document.querySelector('input[name=e_headMarried]:checked')||{}).value||currentData.marriedStatus,
+    occupation:(document.getElementById('e_occupation')||{}).value||'',
+    education:(document.getElementById('e_education')||{}).value||'',
+    hasAadhar:!!(document.getElementById('e_aadharNumber')||{}).value,
+    aadharNumber:(document.getElementById('e_aadharNumber')||{}).value||'',
+    hasAyushman:!!(document.getElementById('e_ayushmanId')||{}).value,
+    ayushmanID:(document.getElementById('e_ayushmanId')||{}).value||'',
+    hasIllness:editYN.eIll==='yes', illnessDesc:(document.getElementById('e_illnessDesc')||{}).value||'',
+    illnessTreatment:(document.getElementById('e_illnessTreatment')||{}).value||'',
+    hasOperation:editYN.eOp==='yes', operationDesc:(document.getElementById('e_operationDesc')||{}).value||'',
+    isPregnant:editYN.ePreg==='yes',
+    pregnancyMonths:parseInt((document.getElementById('e_pregnancyMonths')||{}).value||0),
+    menstrualRegular:(document.querySelector('input[name=e_menstrual]:checked')||{}).value||'',
+    nextVisit:(document.getElementById('e_nextVisit')||{}).value||'',
+    members:collectEditMembers(),
+  };
+  try {
+    const res = await fetch(API_SAVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result = await res.json();
+    if (result.success) {
+      showToast('✅ बदल यशस्वीरित्या जतन झाले!','success');
+      await uploadExtraPhotos(currentData.mNumber);
+      const r2 = await fetch(API_GET+'?m='+encodeURIComponent(currentData.mNumber));
+      const d2 = await r2.json();
+      if(d2.success){currentData=d2.data; renderProfile(d2.data);}
+      cancelEdit();
+    } else { showToast('❌ '+result.error,'error'); }
+  } catch(e) { showToast('❌ Server शी connection नाही','error'); }
+  btn.disabled=false; btn.textContent='💾 बदल जतन करा';
+}
+
+function handleExtraPhotos(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      extraPhotos.push({ file, dataUrl: e.target.result });
+      renderExtraPhotos();
+    };
+    reader.readAsDataURL(file);
+  });
+  input.value = '';
+}
+
+function renderExtraPhotos() {
+  const grid = document.getElementById('extraPhotosGrid');
+  const count = document.getElementById('extraPhotosCount');
+  if (!extraPhotos.length) {
+    count.textContent = 'अद्याप कोणताही फोटो नाही';
+    grid.innerHTML = '';
+    return;
+  }
+  count.textContent = `${extraPhotos.length} फोटो निवडले`;
+  grid.innerHTML = extraPhotos.map((p,i) => `
+    <div class="extra-photo-thumb">
+      <img src="${p.dataUrl}" alt="फोटो ${i+1}">
+      <button class="extra-photo-remove" onclick="removeExtraPhoto(${i})" title="काढा">✕</button>
+    </div>`).join('');
+}
+
+function removeExtraPhoto(idx) {
+  extraPhotos.splice(idx, 1);
+  renderExtraPhotos();
+}
+
+async function uploadExtraPhotos(mNumber) {
+  if (!extraPhotos.length) return;
+  for (const p of extraPhotos) {
+    const form = new FormData();
+    form.append('photo', p.file);
+    form.append('mNumber', mNumber);
+    form.append('extra', '1');
+    try {
+      await fetch(API_PHOTO, { method:'POST', body:form });
+    } catch(e) { /* non-blocking */ }
+  }
+}
+
+async function uploadPhoto(input) {
+  if(!input.files[0]||!currentData) return;
+  const form=new FormData();
+  form.append('photo',input.files[0]);
+  form.append('mNumber',currentData.mNumber);
+  try {
+    const res=await fetch(API_PHOTO,{method:'POST',body:form});
+    const result=await res.json();
+    if(result.success){
+      document.getElementById('profilePhotoEl').innerHTML=`<img src="${result.photoPath}?t=${Date.now()}" alt="फोटो">`;
+      showToast('✅ फोटो अपलोड झाला!','success');
+    } else { showToast('❌ '+result.error,'error'); }
+  } catch(e){showToast('❌ फोटो अपलोड अयशस्वी','error');}
+}
+
+let newMIdx=9000;
+function addNewMemberRow() {
+  newMIdx++;
+  const idx=newMIdx;
+  const list=document.getElementById('membersList');
+  const div=document.createElement('div');
+  div.className='member-tab-card open';
+  div.id='memCard'+idx;
+  div.innerHTML=`
+    <div class="member-tab-head" onclick="this.parentElement.classList.toggle('open')">
+      <div><h4>नवीन सदस्य</h4><div class="mem-meta">भरा</div></div>
+      <span style="color:var(--muted);font-size:.8rem">▼</span>
+    </div>
+    <div class="member-tab-body">
+      <div class="view-mode" style="display:none"></div>
+      <div class="edit-mode" style="display:block">
+        <div class="field-grid">
+          <div class="field-group full"><label class="field-label">नाव <span class="req">*</span></label>
+            <input type="text" id="em${idx}_name" placeholder="सदस्याचे नाव"></div>
+          <div class="field-group"><label class="field-label">नाते</label><select id="em${idx}_rel">${relOptions('')}</select></div>
+          <div class="field-group"><label class="field-label">लिंग</label><select id="em${idx}_gender" onchange="checkMemberEditPreg(${idx})">${genderOptions('')}</select></div>
+          <div class="field-group"><label class="field-label">जन्म दिनांक</label><input type="date" id="em${idx}_dob"></div>
+          <div class="field-group"><label class="field-label">आधार</label><input type="text" id="em${idx}_aadhar" maxlength="14"></div>
+          <div class="field-group"><label class="field-label">व्यवसाय</label><select id="em${idx}_occ">${occOptions('')}</select></div>
+          <div class="field-group"><label class="field-label">शिक्षण</label><select id="em${idx}_edu">${eduOptions('')}</select></div>
+          <div class="field-group"><label class="field-label">विवाह</label><select id="em${idx}_married" onchange="checkMemberEditPreg(${idx})">${marriedOptions('')}</select></div>
+          <div class="field-group full"><label class="field-label">आजार माहिती</label><input type="text" id="em${idx}_illDesc" placeholder="रिकामे = नाही"></div>
+          <div class="field-group full"><label class="field-label">ऑपरेशन माहिती</label><input type="text" id="em${idx}_opDesc" placeholder="रिकामे = नाही"></div>
+        </div>
+        <div class="pregnancy-banner" id="memEditPreg${idx}">
+          <h4>🤰 गर्भधारणा माहिती</h4>
+          <div class="field-grid">
+            <div class="field-group"><label class="field-label">महिने (० = नाही)</label>
+              <input type="number" id="em${idx}_pregMonths" value="0" min="0" max="9"></div>
+            <div class="field-group"><label class="field-label">मासिक पाळी नियमित?</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="em${idx}Menstrual" value="होय"> होय</label>
+                <label class="radio-pill"><input type="radio" name="em${idx}Menstrual" value="नाही"> नाही</label>
+              </div></div>
+            <div class="field-group"><label class="field-label">पुढील भेट</label>
+              <input type="date" id="em${idx}_nextVisit"></div>
+          </div>
+        </div>
+        <button onclick="this.closest('.member-tab-card').remove()" style="margin-top:10px;background:none;border:1px solid #e0b0b0;border-radius:6px;color:#c0392b;padding:5px 14px;font-size:.8rem;cursor:pointer">✕ काढा</button>
+      </div>
+    </div>`;
+  list.appendChild(div);
+}
+</script>
+</body>
+</html>
